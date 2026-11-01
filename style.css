@@ -135,6 +135,7 @@ body:has(.cat-secret.is-open)::before { opacity: calc(var(--sketch-opacity) + .3
 /* hover only on devices with a real pointer; phones would otherwise keep a sticky hover after a tap */
 @media (hover: hover) {
   .cat-secret:hover .cat-bubble { opacity: 1; transform: translate(var(--bx), 0) rotate(-2deg); }
+  .cat-spot { cursor: default; }
   body:has(.cat-secret:hover)::before { opacity: calc(var(--sketch-opacity) + .3); }
 }
 

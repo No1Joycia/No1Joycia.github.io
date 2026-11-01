@@ -467,9 +467,11 @@
       });
       certDialog.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
-      // The cat: hover shows the bubble; a tap on the cat toggles it.
+      // The cat: with a mouse it reacts to hover only; on touch screens a tap toggles it.
       var catSecret = document.querySelector(".cat-secret");
+      var canHover = window.matchMedia("(hover: hover)");
       catSecret.querySelector(".cat-spot").addEventListener("click", function () {
+        if (canHover.matches) return;
         catSecret.classList.toggle("is-open");
       });
       // A tap or click anywhere else puts the bubble away.
