@@ -467,10 +467,14 @@
       });
       certDialog.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
-      // The cat: hover shows the bubble; on touch screens a tap toggles it.
+      // The cat: hover shows the bubble; a tap on the cat toggles it.
       var catSecret = document.querySelector(".cat-secret");
       catSecret.querySelector(".cat-spot").addEventListener("click", function () {
         catSecret.classList.toggle("is-open");
+      });
+      // A tap or click anywhere else puts the bubble away.
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".cat-secret")) catSecret.classList.remove("is-open");
       });
 
       // Swap the video thumbnail for the player on click. YouTube refuses to play

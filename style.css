@@ -128,12 +128,15 @@ body::before {
 .cat-bubble::before { bottom: -15px; width: 10px; height: 10px; margin-left: 4px; }
 .cat-bubble::after { bottom: -25px; width: 6px; height: 6px; margin-left: 12px; }
 :lang(zh) .cat-bubble { font: 500 13px/1.55 var(--sans); }
-.cat-secret:hover .cat-bubble,
 .cat-spot:focus-visible + .cat-bubble,
 .cat-secret.is-open .cat-bubble { opacity: 1; transform: translate(var(--bx), 0) rotate(-2deg); }
 /* the cat "wakes up" while it is being found */
-body:has(.cat-secret:hover)::before,
 body:has(.cat-secret.is-open)::before { opacity: calc(var(--sketch-opacity) + .3); }
+/* hover only on devices with a real pointer; phones would otherwise keep a sticky hover after a tap */
+@media (hover: hover) {
+  .cat-secret:hover .cat-bubble { opacity: 1; transform: translate(var(--bx), 0) rotate(-2deg); }
+  body:has(.cat-secret:hover)::before { opacity: calc(var(--sketch-opacity) + .3); }
+}
 
 /* top-right: language switch, then the night-mode button */
 .top-bar {
