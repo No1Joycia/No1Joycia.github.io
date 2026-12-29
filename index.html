@@ -316,6 +316,28 @@
             <a class="repo" href="https://github.com/No1Joycia/grc-model-eval">No1Joycia/grc-model-eval <span aria-hidden="true">↗</span></a>
           </footer>
         </article>
+
+        <article class="project" id="ghost-aware-pacman">
+          <span class="fold-icon project-toggle" aria-hidden="true"></span>
+          <header>
+            <h3>Ghost-Aware Pac-Man</h3>
+            <p class="meta" data-i18n="gap.meta">ECE1508 Reinforcement Learning, University of Toronto · Fall 2026 · Team project</p>
+          </header>
+          <p data-i18n="gap.desc">Does it help a game-playing agent to predict what its opponents will do next? We trained Pac-Man with reinforcement learning in a maze where each ghost is hidden half the time, and added a prediction head that guesses every ghost's next move. With a GRU memory, prediction raised the average score from 337 to 878.</p>
+          <div class="project-more"><div>
+            <p class="did-label" data-i18n="gap.label">What we built</p>
+            <ul class="did">
+              <li data-i18n="gap.d1"><strong>Ghost prediction head:</strong> added to a PPO agent and trained on the ghosts' true next moves, including the hidden ones. Its predictions feed the policy, and a stop-gradient keeps the head focused on predicting.</li>
+              <li data-i18n="gap.d2"><strong>Four types of memory:</strong> none, a 4-frame stack, a GRU, and a transformer over the last 64 steps. Prediction gave a clear gain only with the two long memories, the GRU and the transformer.</li>
+              <li data-i18n="gap.d3"><strong>More reliable training:</strong> with the GRU, 22 of 30 training runs learned to win at least half their games, up from 4 of 30. When the ghosts were always visible, the gain was not statistically significant.</li>
+              <li data-i18n="gap.d4"><strong>Careful evaluation:</strong> 30 seeds per agent, 200 games per seed, five ablations, bootstrap confidence intervals, and permutation tests.</li>
+              <li data-i18n="gap.d5"><strong>My part:</strong> tested the code, cross-checked the reported results, prepared the report and presentation, and analyzed possible follow-up experiments.</li>
+            </ul>
+          </div></div>
+          <footer>
+            <ul class="tags"><li>Reinforcement learning</li><li>PPO</li><li>GRU</li><li>Transformer</li><li>PyTorch</li><li>NumPy</li></ul>
+          </footer>
+        </article>
       </section>
 
       <section id="bring">
